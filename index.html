@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOSAKATA — Komunitas Sastra Jakarta Barat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR CAPSULE ALA GUIDELIGHT -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="#beranda" class="brand" onclick="switchView('home')">
+        <img src="assets/images/logo-kosakata.png" alt="Logo KOSAKATA" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-title">KOSAKATA</span>
+          <span class="brand-sub">Komunitas Sastra Jakarta Barat</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="nav-item active" data-target="home" onclick="switchView('home')">Beranda</a></li>
+        <li><a href="#tentang" class="nav-item" data-target="home" onclick="switchView('home')">Tentang Kami</a></li>
+        <li><a href="#karya" class="nav-item" data-target="home" onclick="switchView('home')">Karya Terbitan</a></li>
+        <li><a href="#kegiatan" class="nav-item" data-target="events" onclick="switchView('events')">Kegiatan</a></li>
+        <li><a href="#pengurus" class="nav-item" data-target="home" onclick="switchView('home')">Pengurus</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://instagram.com/Kosakata.Jb" target="_blank" class="btn-outline-sm">Instagram</a>
+        <a href="mailto:Kosakata947@gmail.com" class="btn-primary-sm">Hubungi Kami</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== VIEW 1: BERANDA (LANDING PAGE) ==================== -->
+  <main id="view-home">
+    
+    <!-- HERO SECTION (NAVY) -->
+    <section id="beranda" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge">✦ Wadah Kreatif & Literasi Jakarta Barat</span>
+          <h1>Menghidupkan Sastra, Merawat <span class="text-gold">Peradaban Kota.</span></h1>
+          <p class="hero-desc">
+            Komunitas Sastra Jakarta Barat (KOSAKATA) adalah ruang tumbuh bersama bagi penyair, penulis, pelajar, dan penikmat sastra sejak 2023 di Gedung PPSB Jakarta Barat.
+          </p>
+          <div class="hero-buttons">
+            <a href="#tentang" class="btn-gold">Kenali Kami</a>
+            <button onclick="switchView('events')" class="btn-glass">Lihat Jejak Kegiatan →</button>
+          </div>
+        </div>
+
+        <!-- WIDGET INTERAKTIF: BAIT PUISI HARI INI -->
+        <div class="quote-card">
+          <div class="quote-header">
+            <span class="quote-label">Bait Sastra Pilihan</span>
+            <button onclick="shuffleQuote()" class="btn-icon" title="Ganti Kutipan">↻</button>
+          </div>
+          <blockquote id="daily-quote-text" class="quote-body"></blockquote>
+          <div class="quote-footer">
+            <div>
+              <strong id="daily-quote-author"></strong>
+              <span id="daily-quote-source" class="quote-source"></span>
+            </div>
+            <a href="#karya" class="btn-gold-sm">Lihat Antologi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US (LIGHT SECTION) -->
+    <section id="tentang" class="section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SIAPA KAMI</span>
+          <h2>Rumah bagi Kata, Ruang bagi Karya</h2>
+        </div>
+
+        <!-- 3 PILAR FILOSOFI LAMBANG (ALA GUIDELIGHT) -->
+        <div class="philosophy-grid">
+          <div class="phil-card">
+            <div class="phil-icon">A</div>
+            <h3>Huruf "A" Dinamis</h3>
+            <p>Titik awal, fondasi dasar, dan garis lengkung progresif seperti atap rumah yang menaungi pergerakan literasi.</p>
+          </div>
+          <div class="phil-plus">+</div>
+          <div class="phil-card">
+            <div class="phil-icon">✒</div>
+            <h3>Pena & Buku Terbuka</h3>
+            <p>Simbol proses kreatif yang tajam serta keterbukaan wawasan kebudayaan untuk masyarakat luas.</p>
+          </div>
+          <div class="phil-plus">=</div>
+          <div class="phil-card highlight">
+            <div class="phil-icon">✦</div>
+            <h3>KOSAKATA</h3>
+            <p>Ekosistem sastra Jakarta Barat yang aktif, inklusif, independen, dan produktif melahirkan karya.</p>
+          </div>
+        </div>
+
+        <!-- SEJARAH SINGKAT & NILAI -->
+        <div class="about-split">
+          <div class="about-image-box">
+            <img src="assets/images/foto-pelantikan.jpg" alt="Dokumentasi KOSAKATA" onerror="this.src='https://placehold.co/600x400/0B192C/F59E0B?text=Foto+Dokumentasi+KOSAKATA'">
+          </div>
+          <div class="about-text">
+            <p>
+              <strong>KOSAKATA</strong> berdiri pada <strong>28 September 2023</strong> di Gedung Pusat Pelatihan Seni Budaya (PPSB) Jakarta Barat, berawal dari workshop menulis dan membaca puisi yang didukung Suku Dinas Kebudayaan Jakarta Barat.
+            </p>
+            <p>
+              Diprakarsai oleh tiga tokoh sastra—<strong>Jose Rizal Manua</strong>, <strong>Anto RistarGie</strong>, dan <strong>Octavianus Masheka</strong>—komunitas ini terus berkembang melalui klinik sastra, panggung bulanan, penerbitan antologi, hingga Festival Sastra Jakarta Barat.
+            </p>
+            <div class="tags-row">
+              <span class="tag-pill">Independen</span>
+              <span class="tag-pill">Inklusif</span>
+              <span class="tag-pill">Edukatif</span>
+              <span class="tag-pill">Produktif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR JOURNEY / DAMPAK (NAVY SECTION) -->
+    <section class="section-navy journey-section">
+      <div class="container text-center">
+        <span class="eyebrow text-gold">SEJAK 2023</span>
+        <h2>Perjalanan & Jejak Literasi</h2>
+        <p class="section-subtitle">
+          Dari ruang diskusi kecil hingga panggung festival tingkat kota, KOSAKATA terus menghubungkan lintas generasi penulis dan pegiat seni di Jakarta.
+        </p>
+        <div class="stats-grid" id="stats-container"></div>
+      </div>
+    </section>
+
+    <!-- KARYA TERBITAN / PUSTAKA (LIGHT SECTION) -->
+    <section id="karya" class="section-light">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="eyebrow">PUSTAKA KOSAKATA</span>
+            <h2>Karya & Buku Antologi</h2>
+            <p class="text-muted">Dokumentasi gagasan, puisi, dan esai yang lahir dari program kuratorial KOSAKATA.</p>
+          </div>
+        </div>
+        <div class="books-grid" id="books-container"></div>
+      </div>
+    </section>
+
+    <!-- STRUKTUR KEPENGURUSAN (NAVY SECTION) -->
+    <section id="pengurus" class="section-navy">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow text-gold">STRUKTUR ORGANISASI</span>
+          <h2>Dewan Pembina & Pengurus</h2>
+          <p class="section-subtitle">Periode Bakti 2025–2027 • Sekretariat Gedung PPSB Jakarta Barat</p>
+        </div>
+        <div class="team-grid" id="team-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== VIEW 2: HALAMAN KEGIATAN & DETAIL ==================== -->
+  <main id="view-events" class="hidden">
+    <section class="section-light page-top-space">
+      <div class="container">
+        
+        <!-- DAFTAR KEGIATAN -->
+        <div id="events-list-panel">
+          <div class="events-header">
+            <div>
+              <span class="eyebrow">AGENDA & PORTOFOLIO</span>
+              <h2 id="events-page-title">Arsip Kegiatan KOSAKATA</h2>
+            </div>
+            <div class="filter-tabs">
+              <button class="tab-btn active" id="tab-archive" onclick="filterEvents('archive')">Arsip Portofolio</button>
+              <button class="tab-btn" id="tab-upcoming" onclick="filterEvents('upcoming')">Kegiatan Mendatang</button>
+            </div>
+          </div>
+
+          <div class="events-grid" id="events-grid-container"></div>
+        </div>
+
+        <!-- DETAIL KEGIATAN (MUNCUL SAAT CARD DIKLIK) -->
+        <div id="event-detail-panel" class="hidden">
+          <button onclick="closeEventDetail()" class="btn-back">← Kembali ke Daftar Kegiatan</button>
+          <div id="event-detail-content"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-brand">KOSAKATA</h3>
+        <p class="footer-desc">Komunitas Sastra Jakarta Barat. Wadah kreatif pembinaan, kurasi, dan apresiasi sastra masyarakat.</p>
+      </div>
+      <div>
+        <h4>Sekretariat</h4>
+        <p class="footer-desc">Gedung Pusat Pelatihan Seni Budaya (PPSB) Jakarta Barat<br>Jl. Bojong Raya No. 15, Rawa Buaya, Cengkareng, Jakarta Barat</p>
+      </div>
+      <div>
+        <h4>Kanal Resmi</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:Kosakata947@gmail.com">Kosakata947@gmail.com</a></li>
+          <li><a href="https://instagram.com/Kosakata.Jb" target="_blank">Instagram: @Kosakata.Jb</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Komunitas Sastra Jakarta Barat (KOSAKATA). Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL SINOPSIS BUKU -->
+  <div id="book-modal" class="modal-backdrop hidden" onclick="closeBookModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeBookModal()">✕</button>
+      <div id="book-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
